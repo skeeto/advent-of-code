@@ -2,9 +2,7 @@
 
 Solutions to Advent of Code puzzles across years, written as minimal
 freestanding C++20 used as "C with a few templates": no libc, no `std::`,
-no headers. Follow the **skeeto-style** skill (load it before writing
-code); its C++ reference and `skeeto.github.com/_ssg/base.cpp` are the
-model for `utils.cc`.
+no headers.
 
 ## Layout
 
