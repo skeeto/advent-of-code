@@ -52,7 +52,7 @@ static Str generate(u64 seed, Arena *perm)
         } else if (act == 1) {
             printwire(defined[randrange(&rng, 0, ndef)], &b);
         } else if (act < 7) {
-            print(&b, (Str){(u8*)"NOT ", 4});
+            print(&b, "NOT ");
             if (i == n-1) {
                 printwire(1, &b);
             } else {
@@ -64,7 +64,7 @@ static Str generate(u64 seed, Arena *perm)
             } else {
                 print(&b, (i64)1);  // a constant left operand, as in the real input
             }
-            print(&b, (Str){(u8*)" AND ", 5});
+            print(&b, " AND ");
             printwire(defined[randrange(&rng, 0, ndef)], &b);
         } else if (act < 24) {
             if (randrange(&rng, 0, 16)) {
@@ -72,18 +72,18 @@ static Str generate(u64 seed, Arena *perm)
             } else {
                 print(&b, (i64)1);
             }
-            print(&b, (Str){(u8*)" OR ", 4});
+            print(&b, " OR ");
             printwire(defined[randrange(&rng, 0, ndef)], &b);
         } else if (act < 27) {
             printwire(defined[randrange(&rng, 0, ndef)], &b);
-            print(&b, (Str){(u8*)" LSHIFT ", 8});
+            print(&b, " LSHIFT ");
             print(&b, randrange(&rng, 1, 16));
         } else {
             printwire(defined[randrange(&rng, 0, ndef)], &b);
-            print(&b, (Str){(u8*)" RSHIFT ", 8});
+            print(&b, " RSHIFT ");
             print(&b, randrange(&rng, 1, 16));
         }
-        print(&b, (Str){(u8*)" -> ", 4});
+        print(&b, " -> ");
         printwire(id, &b);
         putbyte(&b, '\n');
         defined[ndef++] = id;

@@ -11,11 +11,11 @@ static Str generate(u64 seed, Arena *perm)
     for (i64 i = 0; i < n; i++) {
         i64 act = randrange(&rng, 0, 3);
         if (act == 0) {
-            print(&b, (Str){(u8*)"turn on ", 8});
+            print(&b, "turn on ");
         } else if (act == 1) {
-            print(&b, (Str){(u8*)"turn off ", 9});
+            print(&b, "turn off ");
         } else {
-            print(&b, (Str){(u8*)"toggle ", 7});
+            print(&b, "toggle ");
         }
         i64 x1 = randrange(&rng, 0, 1000);
         i64 x2 = randrange(&rng, 0, 1000);
@@ -34,7 +34,7 @@ static Str generate(u64 seed, Arena *perm)
         print(&b, x1);
         putbyte(&b, ',');
         print(&b, y1);
-        print(&b, (Str){(u8*)" through ", 9});
+        print(&b, " through ");
         print(&b, x2);
         putbyte(&b, ',');
         print(&b, y2);

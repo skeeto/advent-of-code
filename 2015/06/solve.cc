@@ -27,25 +27,21 @@ static void parsexy(Str s, i64 *x, i64 *y)
 // "toggle ...".
 static Cmd parsecmd(Str line)
 {
-    Str toggle  = {(u8*)"toggle", 6};
-    Str turn    = {(u8*)"turn", 4};
-    Str on      = {(u8*)"on", 2};
-    Str off     = {(u8*)"off", 3};
-    Str through = {(u8*)"through ", 8};
+    Str through = "through ";
 
     Cmd c = {};
     Cut f = cut(line, ' ');
     assert(f.ok);
-    if (f.head == toggle) {
+    if (f.head == "toggle") {
         c.action = 2;
     } else {
-        assert(f.head == turn);
+        assert(f.head == "turn");
         Cut a = cut(f.tail, ' ');
         assert(a.ok);
-        if (a.head == on) {
+        if (a.head == "on") {
             c.action = 0;
         } else {
-            assert(a.head == off);
+            assert(a.head == "off");
             c.action = 1;
         }
         f.tail = a.tail;

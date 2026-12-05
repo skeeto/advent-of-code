@@ -39,15 +39,8 @@ struct Cell {
 // "x AND y -> z", "x OR y -> z", "p LSHIFT 2 -> q", "p RSHIFT 2 -> q".
 static Inst parsecmd(Str line)
 {
-    Str notkw = {(u8*)"NOT", 3};
-    Str andkw = {(u8*)"AND", 3};
-    Str orkw  = {(u8*)"OR", 2};
-    Str lskw  = {(u8*)"LSHIFT", 6};
-    Str rskw  = {(u8*)"RSHIFT", 6};
-
     Inst m = {};
-    Str arrow = {(u8*)" -> ", 4};
-    Cut ar    = cut(line, arrow);
+    Cut ar = cut(line, " -> ");
     assert(ar.ok);
     Str lhs = ar.head;
     m.dst   = wireid(ar.tail);
@@ -67,7 +60,7 @@ static Inst parsecmd(Str line)
         }
         return m;
     }
-    if (f1.head == notkw) {
+    if (f1.head == "NOT") {
         Cut w = cut(f1.tail, ' ');
         assert(!w.ok);  // exactly one token after NOT
         m.kind = 6;
@@ -87,17 +80,17 @@ static Inst parsecmd(Str line)
     assert(op.ok);
     Cut rest = cut(op.tail, ' ');
     assert(!rest.ok);  // exactly one token after the operator
-    if (op.head == andkw) {
+    if (op.head == "AND") {
         m.kind = 2;
         m.b    = wireid(op.tail);  // the right operand is a wire
-    } else if (op.head == orkw) {
+    } else if (op.head == "OR") {
         m.kind = 3;
         m.b    = wireid(op.tail);
-    } else if (op.head == lskw) {
+    } else if (op.head == "LSHIFT") {
         m.kind = 4;
         m.imm  = (u32)parsei64(op.tail);
         assert(m.imm < 16);  // shifting by a full width is undefined
-    } else if (op.head == rskw) {
+    } else if (op.head == "RSHIFT") {
         m.kind = 5;
         m.imm  = (u32)parsei64(op.tail);
         assert(m.imm < 16);
@@ -174,8 +167,8 @@ static Answer solve(Str input, Arena scratch)
         insts = push(&scratch, insts, parsecmd(line));
     }
 
-    Str awire = {(u8*)"a", 1};
-    Str bwire = {(u8*)"b", 1};
+    Str awire = "a";
+    Str bwire = "b";
 
     Cell *cells = run(insts, &scratch);
     assert(cells[wireid(awire)].ready);
